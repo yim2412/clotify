@@ -7,8 +7,9 @@
   --accent: #3d4bd6;
   --accent-soft: #e8eafc;
   --fill: #3d4bd6;   /* 흰 글자를 얹는 채움색. 두 모드 공통 */
-  --warn: #b4541a;
-  --ok: #1f7a4d;
+  --warn: #a04a16;
+  --warn-fill: #a04a16;   /* 흰 글자를 얹는 경고 채움. 두 모드 공통(다크 --warn 은 밝아서 흰 글자가 2.08) */
+  --ok: #1b7046;
   --danger: #c0392b;
   --radius: 14px;
   color-scheme: light dark;
@@ -50,7 +51,7 @@ body {
 .icon-btn:active { background: rgba(255, 255, 255, .15); }
 .banner {
   margin: 10px 12px 0; padding: 12px 14px; border-radius: var(--radius);
-  background: var(--warn); color: #fff; font-size: 14px; cursor: pointer;
+  background: var(--warn-fill); color: #fff; font-size: 14px; cursor: pointer;
 }
 main { padding: 10px 12px 32px; max-width: 720px; margin: 0 auto; }
 
