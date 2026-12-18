@@ -3,6 +3,7 @@
   const L = self.ClotifyLib;
   const DB = self.ClotifyDB;
   const CFG = self.CLOTIFY_CONFIG;
+  const CARD_LINES = 3;   // 목록 카드에 보이는 요약 줄 수 (알림 본문과 같게)
   const view = document.getElementById("view");
   const heading = document.getElementById("heading");
   const backBtn = document.getElementById("back");
@@ -98,15 +99,15 @@
   function itemCard(x) {
     const target = x.kind === "digest" && x.group ? "#/group/" + encodeURIComponent(x.group)
       : "#/item/" + encodeURIComponent(x.id);
-    const line = L.resultLine(x);
+    const lines = x.summary.slice(0, CARD_LINES);
     return h("a", { class: "card item" + (x.read ? "" : " unread") + " kind-" + x.kind + (x.unfinished ? " unfinished" : ""), href: target },
       h("div", { class: "meta" },
         h("span", { class: "badge" }, L.kindLabel(x)),
         h("span", { class: "project" }, x.project),
         h("time", {}, L.formatTime(x.end))),
       h("div", { class: "title" }, x.title),
-      x.summary[0] ? h("div", { class: "sub" }, x.summary[0]) : null,
-      line ? h("div", { class: "results" }, line) : null);
+      lines.length ? h("ul", { class: "lines" }, lines.map((s) => h("li", {}, s))) : null,
+      x.results.length ? chips(x.results, "result") : null);
   }
 
   // ── 상세 ────────────────────────────────────────────────────
@@ -121,14 +122,9 @@
         (x.kind === "digest" && x.count ? " · 작업 " + x.count + "건" : "")),
     ];
     if (x.unfinished) nodes.push(h("p", { class: "warn" }, "PC 를 끄거나 강제로 닫혀서 세션이 끝나지 않은 채 멈췄습니다."));
-    if (x.summary.length) nodes.push(h("h3", {}, "요약"), h("ul", { class: "summary" }, x.summary.map((s) => h("li", {}, s))));
+    if (x.summary.length) nodes.push(h("h3", {}, "한 일"), h("ul", { class: "summary" }, x.summary.map((s) => h("li", {}, s))));
     if (x.results.length) nodes.push(h("h3", {}, "결과"), chips(x.results, "result"));
-    if (x.prompt) nodes.push(h("h3", {}, x.kind === "session" ? "세션" : "요청"), h("p", { class: "prompt" }, x.prompt));
-    if (x.files.length) {
-      nodes.push(h("h3", {}, "바꾼 파일 " + (x.files.length + x.filesMore) + "개"),
-        h("ul", { class: "files" }, x.files.map((f) => h("li", {}, f)),
-          x.filesMore ? h("li", { class: "more" }, "외 " + x.filesMore + "개") : null));
-    }
+    // 요청 원문·바꾼 파일은 보여 주지 않는다. 무엇을 했고 결과가 어떤지만.
     return nodes;
   }
 

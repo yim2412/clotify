@@ -6,6 +6,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   // PC 쪽 notifier/payload.py 의 VERSION 과 맞춘다. 더 높은 버전이 와도 아는 필드만 쓴다.
   const PAYLOAD_VERSION = 1;
+  const NOTIFY_LINES = 3;   // 알림 본문에 넣는 요약 줄 수 (펼치지 않아도 보이는 만큼)
   const KIND_LABEL = { turn: "작업 완료", session: "세션 종료", digest: "PC 작업 정리" };
 
   function asList(v) {
@@ -49,12 +50,9 @@
     return KIND_LABEL[item.kind] || "알림";
   }
 
-  /** "커밋 · 테스트 · 파일 3개" */
+  /** "커밋 · 테스트". 바꾼 파일은 보여 주지 않는다 — 무엇을 했는지만(2026-12-18 사용자 결정) */
   function resultLine(item) {
-    const parts = item.results.slice();
-    const nFiles = item.files.length + (item.filesMore || 0);
-    if (nFiles) parts.push("파일 " + nFiles + "개");
-    return parts.join(" · ");
+    return item.results.join(" · ");
   }
 
   function formatDuration(sec) {
@@ -88,7 +86,8 @@
       const items = (groupItems && groupItems.length ? groupItems : [item])
         .slice().sort((a, b) => a.index - b.index);
       const total = items.reduce((s, x) => s + (x.count || 0), 0);
-      const lines = items.map((x) => x.project + " " + (x.count || 0) + "건");
+      // 몇 건인지보다 무엇을 했는지 — 프로젝트마다 제목 한 줄
+      const lines = items.map((x) => x.project + ": " + x.title);
       return {
         title: "PC 작업 정리 · 프로젝트 " + items.length + "개" + (total ? " · " + total + "건" : ""),
         options: Object.assign(base, {
@@ -97,9 +96,11 @@
         }),
       };
     }
+    // PC 는 이제 작업 묶음을 turn 으로만 보낸다. session 머리말은 예전에 받은 기록용이다.
     const head = item.kind === "session"
-      ? (item.unfinished ? "끊긴 세션: " : "세션 종료: ") : "";
-    const body = [item.summary[0] || "", resultLine(item)].filter(Boolean).join("\n");
+      ? (item.unfinished ? "끊긴 세션: " : "세션 종료: ") : "작업 완료 · ";
+    // 본문은 요약 줄만. 파일 수·결과 배지는 앱 상세 화면에서 본다.
+    const body = item.summary.slice(0, NOTIFY_LINES).map((s) => "· " + s).join("\n");
     return {
       title: "[" + item.project + "] " + head + item.title,
       options: Object.assign(base, {
