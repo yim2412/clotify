@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3d4bd6">
+  <title>Clotify</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <button id="back" class="icon-btn" aria-label="뒤로" hidden>←</button>
+    <h1 id="heading">Clotify</h1>
+    <button id="settings" class="icon-btn" aria-label="연결과 설정">⚙</button>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+  <main id="view" aria-live="polite"></main>
+  <script src="config.js"></script>
+  <script src="lib.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
