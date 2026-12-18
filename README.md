@@ -1,8 +1,9 @@
 # Clotify
 
-PC 에서 Claude Code 로 한 작업을 휴대폰 알림으로 받아 보는 웹앱입니다. 안드로이드 크롬에서 열어 홈 화면에 설치해 씁니다.
+PC 에서 Claude Code 로 한 작업을 휴대폰 알림으로 받아 보는 웹앱입니다. 안드로이드 앱으로 설치하거나, 안드로이드 크롬에서 열어 홈 화면에 설치해 씁니다.
 
-주소: https://yim2412.github.io/clotify/
+- 웹앱: https://yim2412.github.io/clotify/
+- 안드로이드 앱: [릴리스](https://github.com/yim2412/clotify/releases)에서 `clotify.apk` 를 받아 설치합니다. 웹앱을 그대로 감싼 앱이라 기능은 같고, 크롬과 저장소를 같이 써서 받은 기록이 이어집니다.
 
 ## 하는 일
 
